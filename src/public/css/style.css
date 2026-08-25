@@ -1,0 +1,133 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 40px 32px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+h1 {
+  font-size: 1.8rem;
+  color: #2d2d3a;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  color: #6b6b7b;
+  margin-bottom: 28px;
+  font-size: 0.95rem;
+}
+
+.url-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.url-form input {
+  flex: 1 1 220px;
+  padding: 14px 16px;
+  border: 2px solid #e2e2ea;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.url-form input:focus {
+  border-color: #764ba2;
+}
+
+.url-form button {
+  padding: 14px 22px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.url-form button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(118, 75, 162, 0.35);
+}
+
+.message {
+  margin-top: 22px;
+  padding: 16px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.message.error {
+  background: #fdecea;
+  color: #c0392b;
+}
+
+.message.success {
+  background: #eafaf1;
+}
+
+.message .label {
+  display: block;
+  color: #2d2d3a;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #d7f2e2;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.result-row a {
+  color: #27ae60;
+  text-decoration: none;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.copy-btn {
+  flex-shrink: 0;
+  border: none;
+  background: #27ae60;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background: #219150;
+}

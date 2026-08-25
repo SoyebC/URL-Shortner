@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🔗 URL Shortener</h1>
+            <p class="subtitle">Paste a long link, get a short one instantly.</p>
+
+            <form action="/api/url" method="post" class="url-form">
+                <input type="text" name="url" placeholder="https://example.com/your/very/long/link" required>
+                <button type="submit">Shorten</button>
+            </form>
+
+            <% if (locals.error) { %>
+                <div class="message error">
+                    <%= error %>
+                </div>
+                <% } %>
+
+                    <% if (locals.shortUrl) { %>
+                        <div class="message success">
+                            <span class="label">Your short link:</span>
+                            <div class="result-row">
+                                <a href="<%= shortUrl %>" target="_blank" rel="noopener noreferrer">
+                                    <%= shortUrl %>
+                                </a>
+                                <button type="button" class="copy-btn"
+                                    onclick="copyLink('<%= shortUrl %>', this)">Copy</button>
+                            </div>
+                        </div>
+                        <% } %>
+        </div>
+    </div>
+
+    <script>
+        function copyLink(url, btn) {
+            navigator.clipboard.writeText(url).then(() => {
+                const original = btn.textContent;
+                btn.textContent = "Copied!";
+                setTimeout(() => (btn.textContent = original), 1500);
+            });
+        }
+    </script>
+</body>
+
+</html>
