@@ -1,6 +1,6 @@
 import { URLSchema } from "../model/url.model.js";
 import { nanoid } from "nanoid";
-const createShortUrl = async (req, res) => {
+export const createShortUrl = async (req, res) => {
   try {
     const { url } = req.body;
     if (!url) {
@@ -17,5 +17,22 @@ const createShortUrl = async (req, res) => {
   } catch (error) {
     console.error(error);
     return res.status(500).render("home", { error: "Failed to shorten URL" });
+  }
+};
+
+export const getUrl = async (req, res) => {
+  try {
+    const { shortId } = req.params;
+    const urldoc = await URLSchema.findOneAndReplace(
+      { shortId },
+      { $push: { visitHistory: { timestamp: Date.now() } } },
+    );
+    if (!urldoc) {
+      return res.status(404).render("home", { error: "Short URL not found" });
+    }
+    return res.redirect(urldoc.redirectUrl);
+  } catch (error) {
+    console.error(error);
+    return res.status(500).render("home", { error: "Something went wrong" });
   }
 };

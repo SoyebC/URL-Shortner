@@ -1,4 +1,4 @@
-import { connectDB } from "./db/index.db.js";
+import { connectDB } from "./src/db/index.db.js";
 import app from "./app.js";
 import dotenv from "dotenv";
 const PORT = process.env.PORT || 4002;
