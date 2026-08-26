@@ -19,36 +19,23 @@
                 <button type="submit">Shorten</button>
             </form>
 
-            <% if (locals.error) { %>
-                <div class="message error">
-                    <%= error %>
+            <% if (locals.shorturlId) { %>
+                <div class="message success">
+                    <span class="label">Your short link:</span>
+
+                    <div class="result-row">
+                        <a href="<%= shorturlId %>" target="_blank" rel="noopener noreferrer">
+                            <%= shorturlId %>
+                        </a>
+
+                        <button type="button" class="copy-btn" data-url="<%= shorturlId %>">
+                            Copy
+                        </button>
+                    </div>
                 </div>
                 <% } %>
 
-                    <% if (locals.shortUrl) { %>
-                        <div class="message success">
-                            <span class="label">Your short link:</span>
-                            <div class="result-row">
-                                <a href="<%= shortUrl %>" target="_blank" rel="noopener noreferrer">
-                                    <%= shortUrl %>
-                                </a>
-                                <button type="button" class="copy-btn"
-                                    onclick="copyLink('<%= shortUrl %>', this)">Copy</button>
-                            </div>
-                        </div>
-                        <% } %>
-        </div>
-    </div>
-
-    <script>
-        function copyLink(url, btn) {
-            navigator.clipboard.writeText(url).then(() => {
-                const original = btn.textContent;
-                btn.textContent = "Copied!";
-                setTimeout(() => (btn.textContent = original), 1500);
-            });
-        }
-    </script>
+                    <script src="/js/script.js"></script>
 </body>
 
 </html>
